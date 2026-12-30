@@ -1,4 +1,5 @@
 import { blogDateSortKey, toIsoDate } from './dates.js'
+import { mapEmbedSrc } from './site.js'
 import { prepareHtmlContent } from './html-content.js'
 
 const STRAPI_URL = import.meta.env.STRAPI_URL || (typeof process !== 'undefined' ? process.env.STRAPI_URL : null) || 'https://strapi.digiagency.net'
@@ -369,7 +370,9 @@ export async function getRedirects() {
 
 export async function getAnalyticContacts() {
   const data = await strapiGet(`analytic-contacts?filters[site][$eq]=${SITE_SLUG}&populate=*`)
-  return data?.[0] ?? null
+  const contact = data?.[0]
+  if (!contact) return null
+  return { ...contact, mapEmbedUrl: mapEmbedSrc(contact.mapEmbedCode) || mapEmbedSrc(contact.mapEmbedUrl) || null }
 }
 
 /**
@@ -519,7 +522,7 @@ export async function getZonas() {
           label: a.label,
           url: a.url,
         })),
-        mapEmbedUrl: zona.areasMapSection.mapEmbedUrl ?? null,
+        mapEmbedUrl: mapEmbedSrc(zona.areasMapSection.mapEmbedCode) || mapEmbedSrc(zona.areasMapSection.mapEmbedUrl) || null,
       }
       : null,
   }))
