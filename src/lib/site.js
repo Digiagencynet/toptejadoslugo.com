@@ -394,3 +394,13 @@ export function cmsHref(href, fallback = '') {
   if (/^tel:/i.test(raw)) return telHref(raw.slice(4)) || fallback
   return raw
 }
+
+// ── Map embed ───────────────────────────────────────────────────────────────
+// Google Maps "Share > Embed a map > Copy HTML" yields a whole <iframe> tag, and
+// that is what tends to get pasted into Strapi. Accept either that or a bare URL.
+export function mapEmbedSrc(value) {
+  const raw = String(value ?? '').trim()
+  if (!raw) return ''
+  const src = raw.startsWith('<') ? (raw.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1] ?? '') : raw
+  return /^https:\/\/(www\.|maps\.)?google\.[a-z.]+\/maps/i.test(src) ? src.replace(/&amp;/g, '&') : ''
+}

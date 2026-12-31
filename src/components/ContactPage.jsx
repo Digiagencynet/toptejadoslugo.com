@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { initialsAvatar } from './HomeContent.jsx'
 import LazyMap from './LazyMap.jsx'
-import { formatSiteName, optimizedImageUrl, FORMAT_WIDTHS, safeAlt, telHref } from '../lib/site.js'
+import { formatSiteName, optimizedImageUrl, FORMAT_WIDTHS, safeAlt, telHref, mapEmbedSrc } from '../lib/site.js'
 
 // Spanish national number: +34 is a fixed prefix in the UI, so just 9 digits starting 6-9
 const SPANISH_PHONE_RE = /^[6789]\d{8}$/
@@ -46,7 +46,7 @@ export default function ContactPage({ site, strapiUrl, phone, email, waLink, soc
       phone: sitePhone,
       mapEmbedUrl:
         contact?.mapEmbedUrl ||
-        loc.mapEmbedUrl ||
+        mapEmbedSrc(loc.mapEmbedUrl) ||
         `https://maps.google.com/maps?q=${encodeURIComponent(address || siteName || 'España')}&t=&z=12&ie=UTF8&iwloc=&output=embed`,
     },
     services: {
